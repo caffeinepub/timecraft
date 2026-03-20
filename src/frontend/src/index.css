@@ -1,0 +1,237 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  /* ── Dark Theme (default) ── */
+  :root,
+  [data-theme="dark"] {
+    --radius: 1.25rem;
+    --background: 0.098 0.003 264;
+    --foreground: 0.962 0.003 264;
+    --card: 0.158 0.005 264;
+    --card-foreground: 0.962 0.003 264;
+    --popover: 0.18 0.005 264;
+    --popover-foreground: 0.962 0.003 264;
+    --primary: 0.76 0.14 168;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.22 0.005 264;
+    --secondary-foreground: 0.962 0.003 264;
+    --muted: 0.22 0.005 264;
+    --muted-foreground: 0.65 0.008 264;
+    --accent: 0.76 0.14 168;
+    --accent-foreground: 0.1 0 0;
+    --destructive: 0.48 0.1 22;
+    --destructive-foreground: 0.962 0 0;
+    --border: 0.28 0.005 264;
+    --input: 0.28 0.005 264;
+    --ring: 0.76 0.14 168;
+    --chart-1: 0.76 0.14 168;
+    --chart-2: 0.6 0.1 264;
+    --chart-3: 0.7 0.12 300;
+    --chart-4: 0.8 0.15 60;
+    --chart-5: 0.65 0.1 22;
+    --sidebar: 0.158 0.005 264;
+    --sidebar-foreground: 0.962 0.003 264;
+    --sidebar-primary: 0.76 0.14 168;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.22 0.005 264;
+    --sidebar-accent-foreground: 0.962 0.003 264;
+    --sidebar-border: 0.28 0.005 264;
+    --sidebar-ring: 0.76 0.14 168;
+    --clock-font: "Plus Jakarta Sans", sans-serif;
+    --neon-glow: none;
+    --card-shadow: 0 4px 32px rgba(0, 0, 0, 0.5), 0 1px 0
+      rgba(255, 255, 255, 0.06) inset;
+  }
+
+  /* ── Light Theme ── */
+  [data-theme="light"] {
+    --background: 0.96 0 0;
+    --foreground: 0.16 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.16 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.16 0 0;
+    --primary: 0.55 0.2 250;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0 0;
+    --secondary-foreground: 0.16 0 0;
+    --muted: 0.93 0 0;
+    --muted-foreground: 0.5 0 0;
+    --accent: 0.55 0.2 250;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27;
+    --destructive-foreground: 1 0 0;
+    --border: 0.88 0 0;
+    --input: 0.88 0 0;
+    --ring: 0.55 0.2 250;
+    --chart-1: 0.55 0.2 250;
+    --chart-2: 0.6 0.1 168;
+    --chart-3: 0.7 0.12 300;
+    --chart-4: 0.8 0.15 60;
+    --chart-5: 0.65 0.1 22;
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.16 0 0;
+    --sidebar-primary: 0.55 0.2 250;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0 0;
+    --sidebar-accent-foreground: 0.16 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.55 0.2 250;
+    --clock-font: "Plus Jakarta Sans", sans-serif;
+    --neon-glow: none;
+    --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.08), 0 1px 0
+      rgba(255, 255, 255, 0.9) inset;
+  }
+
+  /* ── Neon Theme ── */
+  [data-theme="neon"] {
+    --background: 0.09 0 0;
+    --foreground: 0.96 0.04 152;
+    --card: 0.11 0 0;
+    --card-foreground: 0.96 0.04 152;
+    --popover: 0.13 0 0;
+    --popover-foreground: 0.96 0.04 152;
+    --primary: 0.88 0.25 152;
+    --primary-foreground: 0.06 0 0;
+    --secondary: 0.16 0 0;
+    --secondary-foreground: 0.88 0.25 152;
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.6 0.08 152;
+    --accent: 0.88 0.25 152;
+    --accent-foreground: 0.06 0 0;
+    --destructive: 0.7 0.22 25;
+    --destructive-foreground: 0.06 0 0;
+    --border: 0.88 0.25 152;
+    --input: 0.2 0 0;
+    --ring: 0.88 0.25 152;
+    --chart-1: 0.88 0.25 152;
+    --chart-2: 0.7 0.2 250;
+    --chart-3: 0.8 0.2 300;
+    --chart-4: 0.8 0.2 60;
+    --chart-5: 0.7 0.22 25;
+    --sidebar: 0.11 0 0;
+    --sidebar-foreground: 0.96 0.04 152;
+    --sidebar-primary: 0.88 0.25 152;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.16 0 0;
+    --sidebar-accent-foreground: 0.88 0.25 152;
+    --sidebar-border: 0.88 0.25 152;
+    --sidebar-ring: 0.88 0.25 152;
+    --clock-font: "Plus Jakarta Sans", sans-serif;
+    --neon-glow: 0 0 8px oklch(0.88 0.25 152), 0 0 24px
+      oklch(0.88 0.25 152 / 0.4);
+    --card-shadow: 0 0 0 1px oklch(0.88 0.25 152 / 0.3), 0 4px 32px
+      rgba(0, 255, 136, 0.1);
+  }
+
+  /* ── Retro Theme ── */
+  [data-theme="retro"] {
+    --background: 0.14 0.04 60;
+    --foreground: 0.9 0.1 80;
+    --card: 0.19 0.06 60;
+    --card-foreground: 0.9 0.1 80;
+    --popover: 0.22 0.07 60;
+    --popover-foreground: 0.9 0.1 80;
+    --primary: 0.72 0.18 60;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.25 0.07 60;
+    --secondary-foreground: 0.9 0.1 80;
+    --muted: 0.25 0.07 60;
+    --muted-foreground: 0.6 0.08 70;
+    --accent: 0.72 0.18 60;
+    --accent-foreground: 0.1 0 0;
+    --destructive: 0.55 0.15 22;
+    --destructive-foreground: 0.9 0.1 80;
+    --border: 0.35 0.1 60;
+    --input: 0.3 0.08 60;
+    --ring: 0.72 0.18 60;
+    --chart-1: 0.72 0.18 60;
+    --chart-2: 0.6 0.15 80;
+    --chart-3: 0.7 0.12 40;
+    --chart-4: 0.8 0.15 100;
+    --chart-5: 0.65 0.1 22;
+    --sidebar: 0.19 0.06 60;
+    --sidebar-foreground: 0.9 0.1 80;
+    --sidebar-primary: 0.72 0.18 60;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.25 0.07 60;
+    --sidebar-accent-foreground: 0.9 0.1 80;
+    --sidebar-border: 0.35 0.1 60;
+    --sidebar-ring: 0.72 0.18 60;
+    --clock-font: "JetBrains Mono", monospace;
+    --neon-glow: none;
+    --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.6), 0 1px 0
+      rgba(255, 180, 0, 0.08) inset;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--clock-font);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .clock-font {
+    font-family: var(--clock-font);
+  }
+
+  .neon-text {
+    text-shadow: var(--neon-glow);
+  }
+
+  .neon-border {
+    box-shadow: var(--neon-glow);
+  }
+
+  .card-elevated {
+    box-shadow: var(--card-shadow);
+  }
+
+  @keyframes flash-alert {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  .flash-alert {
+    animation: flash-alert 0.6s ease-in-out infinite;
+  }
+
+  @keyframes tick-second {
+    0% {
+      opacity: 1;
+    }
+    49% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+    99% {
+      opacity: 0.3;
+    }
+  }
+}
